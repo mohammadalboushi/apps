@@ -840,7 +840,7 @@
 
         const body = (rel.body || '').trim();
         const isPaid = /باشتراك|#paid|مدفوع/i.test(body);
-        const isFeatured = /#featured|مميز/i.test(body);
+        const isFeatured = /#featured/i.test(body);
 
         const orderMatch = body.match(/ترتيب\s*:\s*(\d+)/i);
         const order = orderMatch ? parseInt(orderMatch[1], 10) : 999;
