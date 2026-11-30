@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>متجر التطبيقات | Alboushi Apps</title>
+    <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="apple-touch-icon" href="./icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -527,6 +530,10 @@
       </div>
       <h1>متجر التطبيقات</h1>
       <p>حمّل أحدث إصدارات تطبيقاتنا مباشرة وبسرعة عالية من مكان واحد</p>
+      <button id="installPwaBtn" style="display:none;margin:16px auto 0;padding:10px 20px;border-radius:14px;border:1px solid rgba(56,189,248,0.4);background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(37,99,235,0.35);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        تثبيت المتجر كتطبيق
+      </button>
     </header>
 
     <div class="controls">
@@ -830,6 +837,36 @@
         currentFilter = btn.dataset.filter;
         renderApps();
       });
+    });
+
+    // تفعيل الـ PWA وزر التثبيت
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    let deferredPrompt;
+    const installBtn = document.getElementById('installPwaBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        installBtn.style.display = 'none';
+        showToast('جاري تثبيت المتجر على جهازك...');
+      }
+      deferredPrompt = null;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.style.display = 'none';
+      showToast('تم تثبيت المتجر بنجاح!');
     });
 
     loadApps();
