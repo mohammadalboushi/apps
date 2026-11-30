@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg: #070b14;
-      --surface: rgba(17, 24, 39, 0.72);
+      --surface: rgba(17, 24, 39, 0.75);
       --surface-solid: #111827;
       --border: rgba(255, 255, 255, 0.08);
       --text: #f3f4f6;
@@ -48,7 +48,6 @@
       padding: 24px 16px 60px;
     }
 
-    /* Header */
     header {
       text-align: center;
       margin-bottom: 28px;
@@ -82,7 +81,6 @@
       margin: 0 auto;
     }
 
-    /* Search & Filters */
     .controls {
       display: flex;
       flex-direction: column;
@@ -125,6 +123,14 @@
       pointer-events: none;
     }
 
+    .filters-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .filters {
       display: flex;
       gap: 8px;
@@ -151,7 +157,27 @@
       box-shadow: 0 4px 16px var(--accent-glow);
     }
 
-    /* Grid */
+    .refresh-btn {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .refresh-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
     .apps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -191,7 +217,14 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .app-icon svg {
@@ -250,7 +283,11 @@
     .app-short {
       font-size: 14px;
       color: #d1d5db;
-      line-height: 1.6;
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-actions {
@@ -303,7 +340,20 @@
       color: #fff;
     }
 
-    /* Modal */
+    .skeleton {
+      height: 220px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, rgba(17,24,39,0.6) 25%, rgba(31,41,55,0.8) 50%, rgba(17,24,39,0.6) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border: 1px solid var(--border);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -436,7 +486,6 @@
       gap: 10px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -485,89 +534,63 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <input type="text" id="searchInput" placeholder="ابحث عن تطبيق..." />
       </div>
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all">الكل</button>
-        <button class="filter-btn" data-filter="free">مجاني</button>
-        <button class="filter-btn" data-filter="paid">باشتراك</button>
+      <div class="filters-row">
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">الكل</button>
+          <button class="filter-btn" data-filter="free">مجاني</button>
+          <button class="filter-btn" data-filter="paid">باشتراك</button>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" title="تحديث القائمة">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          تحديث
+        </button>
       </div>
     </div>
 
-    <div class="apps-grid" id="appsGrid"></div>
+    <div class="apps-grid" id="appsGrid">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </div>
 
     <footer>
       جميع الحقوق محفوظة &copy; <span id="year"></span>
     </footer>
   </div>
 
-  <!-- Modal -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal-sheet" id="modalSheet"></div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const GITHUB_REPO = 'mohammadalboushi/apps';
+    const CONTACT_PHONE = '00963938624226';
+    const WHATSAPP_URL = 'https://wa.me/963938624226';
+    const CACHE_KEY = 'alboushi_apps_cache_v2';
+    const CACHE_TTL = 5 * 60 * 1000; // 5 دقائق
 
-    // لإضافة أي تطبيق جديد مستقبلاً، بس انسخ بلوك وعدّل البيانات
-    const APPS_DATA = [
-      {
-        id: 'mavix',
-        name: 'MAVIX',
-        type: 'free',
-        badgeText: 'مجاني 100%',
-        size: '61.6 MB',
-        version: 'v1.0',
-        android: 'Android 8.0+',
-        downloadUrl: 'https://github.com/mohammadalboushi/apps/releases/download/v1.0/mavix.apk',
-        iconBg: 'linear-gradient(135deg, #0ea5e9, #2563eb)',
-        iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
-        shortDesc: 'تطبيق شامل وسريع لتحميل الفيديوهات والصوتيات من أغلب منصات التواصل الاجتماعي مع حفظ حالات واتساب ومشغل مدمج.',
-        features: [
-          'تحميل الفيديوهات والصوتيات بسهولة من YouTube و Facebook و Instagram و TikTok و X و Smule والروابط المباشرة.',
-          'حفظ ومشاهدة حالات الواتساب (صور وفيديوهات) بضغطة زر.',
-          'اختيار الجودة والصيغة اللي بتناسبك (فيديو أو صوت MP3) قبل التحميل.',
-          'تحميل سريع بالخلفية مع إمكانية الإيقاف المؤقت والاستئناف بأي وقت.',
-          'مشغل فيديو وصوت مدمج داخل التطبيق مع مدير ملفات ومفضلة وسجل للتحميلات.',
-          'واجهة عربية أنيقة وبسيطة بوضع ليلي مريح للعين، ومجاني بالكامل.'
-        ],
-        warningNote: 'ملاحظة مهمة عند التثبيت: بما أن التطبيق غير مرفوع على متجر Google Play، رح يعطيك نظام الأندرويد تنبيه تلقائي إنه "قد يكون الملف ضاراً". هاد تنبيه روتيني لكل التطبيقات الخارجية؛ اضغط على (التنزيل على أي حال) ثم (التثبيت على أي حال) والتطبيق آمن تماماً.'
-      },
-      {
-        id: 'voicestudio',
-        name: 'Voice Studio',
-        type: 'paid',
-        badgeText: 'باشتراك',
-        size: '2.08 MB',
-        version: 'v1.0',
-        android: 'Android 8.0+',
-        downloadUrl: 'https://github.com/mohammadalboushi/apps/releases/download/v1.0/voicstudio.apk',
-        iconBg: 'linear-gradient(135deg, #f59e0b, #ea580c)',
-        iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
-        shortDesc: 'استوديو احترافي لفصل صوت المطرب عن الموسيقى بدقة عالية، مع خيار مميز لإبقاء الكورال مع الموسيقى.',
-        features: [
-          'فصل صوت المطرب عن الموسيقى بنقاء وجودة استوديو احترافية.',
-          'خيار خاص لإبقاء أصوات الكورال مع الموسيقى بشكل نقي ومثالي للغناء والتسجيل.',
-          'مكسر صوتي مباشر للتحكم بمستوى صوت المطرب والموسيقى قبل التصدير.',
-          'يعمل بالخلفية مع إشعارات لمتابعة التقدم، وتصدير سريع بصيغة MP3 عالية الجودة.',
-          'حجم خفيف جداً على الجهاز وسجل لحفظ أعمالك السابقة.'
-        ],
-        subscriptionNote: 'هذا التطبيق غير مجاني ويتطلب اشتراكاً لتفعيل الحساب. للاستفسار وطلب الاشتراك تواصل معنا مباشرة عبر الرقم: 00963938624226',
-        contactPhone: '00963938624226',
-        whatsappUrl: 'https://wa.me/963938624226'
-      }
-    ];
+    document.getElementById('year').textContent = new Date().getFullYear();
 
     const grid = document.getElementById('appsGrid');
     const searchInput = document.getElementById('searchInput');
     const filterBtns = document.querySelectorAll('.filter-btn');
+    const refreshBtn = document.getElementById('refreshBtn');
     const modalOverlay = document.getElementById('modalOverlay');
     const modalSheet = document.getElementById('modalSheet');
     const toastEl = document.getElementById('toast');
 
+    let appsList = [];
     let currentFilter = 'all';
     let modalOpen = false;
+
+    const GRADIENTS = [
+      'linear-gradient(135deg, #0ea5e9, #2563eb)',
+      'linear-gradient(135deg, #f59e0b, #ea580c)',
+      'linear-gradient(135deg, #10b981, #059669)',
+      'linear-gradient(135deg, #8b5cf6, #6d28d9)',
+      'linear-gradient(135deg, #ec4899, #be185d)'
+    ];
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -575,9 +598,104 @@
       setTimeout(() => toastEl.classList.remove('show'), 2400);
     }
 
+    function formatSize(bytes) {
+      if (!bytes) return 'APK';
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? mb.toFixed(1) + ' MB' : (bytes / 1024).toFixed(0) + ' KB';
+    }
+
+    function parseReleases(releases) {
+      const parsed = [];
+      releases.forEach((rel, idx) => {
+        if (rel.draft) return;
+        const apks = (rel.assets || []).filter(a => a.name.toLowerCase().endsWith('.apk'));
+        if (!apks.length) return;
+
+        const iconAsset = (rel.assets || []).find(a => /\.(png|jpg|jpeg|webp)$/i.test(a.name));
+        const body = (rel.body || '').trim();
+        const isPaid = /باشتراك|#paid|مدفوع/i.test(body);
+
+        const orderMatch = body.match(/ترتيب\s*:\s*(\d+)/i);
+        const order = orderMatch ? parseInt(orderMatch[1], 10) : 999;
+
+        const lines = body.split('\n').map(l => l.trim()).filter(Boolean);
+        const features = [];
+        const descLines = [];
+
+        lines.forEach(line => {
+          if (/^[-*•]/.test(line)) {
+            features.push(line.replace(/^[-*•]\s*/, ''));
+          } else if (!/^#(paid|free)/i.test(line) && !/^ترتيب\s*:\s*\d+/i.test(line)) {
+            descLines.push(line);
+          }
+        });
+
+        const shortDesc = descLines.join(' ') || 'تطبيق أندرويد رسمي جاهز للتحميل المباشر.';
+
+        apks.forEach((apk, apkIdx) => {
+          const appName = apks.length === 1
+            ? (rel.name || apk.name.replace(/\.apk$/i, ''))
+            : apk.name.replace(/\.apk$/i, '');
+
+          parsed.push({
+            id: `${rel.id}_${apkIdx}`,
+            order,
+            name: appName,
+            type: isPaid ? 'paid' : 'free',
+            badgeText: isPaid ? 'باشتراك' : 'مجاني 100%',
+            size: formatSize(apk.size),
+            version: rel.tag_name || 'v1.0',
+            downloadUrl: apk.browser_download_url,
+            iconUrl: iconAsset ? iconAsset.browser_download_url : null,
+            iconBg: GRADIENTS[(idx + apkIdx) % GRADIENTS.length],
+            shortDesc,
+            features
+          });
+        });
+      });
+
+      return parsed.sort((a, b) => a.order - b.order);
+    }
+
+    async function loadApps(forceRefresh = false) {
+      if (!forceRefresh) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+          if (cached && (Date.now() - cached.time < CACHE_TTL)) {
+            appsList = cached.data;
+            renderApps();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      grid.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`;
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases`);
+        if (!res.ok) throw new Error('API Error');
+        const releases = await res.json();
+        appsList = parseReleases(releases);
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), data: appsList }));
+        renderApps();
+        if (forceRefresh) showToast('تم تحديث قائمة التطبيقات');
+      } catch (err) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px;">تعذر تحميل التطبيقات حالياً، تأكد من الاتصال بالإنترنت وحاول مرة تانية.</p>`;
+      }
+    }
+
+    function getIconHtml(app, size = 64) {
+      if (app.iconUrl) {
+        return `<div class="app-icon" style="width:${size}px;height:${size}px;background:#1f2937"><img src="${app.iconUrl}" alt="${app.name}" loading="lazy"></div>`;
+      }
+      return `<div class="app-icon" style="width:${size}px;height:${size}px;background:${app.iconBg}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>`;
+    }
+
     function renderApps() {
       const q = searchInput.value.trim().toLowerCase();
-      const filtered = APPS_DATA.filter(app => {
+      const filtered = appsList.filter(app => {
         const matchFilter = currentFilter === 'all' || app.type === currentFilter;
         const matchSearch =
           app.name.toLowerCase().includes(q) ||
@@ -593,13 +711,13 @@
       grid.innerHTML = filtered.map(app => `
         <div class="app-card" onclick="openModal('${app.id}')">
           <div class="card-top">
-            <div class="app-icon" style="background:${app.iconBg}">${app.iconSvg}</div>
+            ${getIconHtml(app, 64)}
             <div class="card-info">
               <div class="card-title-row">
                 <div class="app-name">${app.name}</div>
                 <span class="badge ${app.type}">${app.badgeText}</span>
               </div>
-              <div class="app-meta">${app.version} • ${app.size} • ${app.android}</div>
+              <div class="app-meta">${app.version} • ${app.size} • Android 8.0+</div>
             </div>
           </div>
           <p class="app-short">${app.shortDesc}</p>
@@ -608,14 +726,14 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               تحميل APK
             </a>
-            <button class="btn btn-secondary" onclick="openModal('${app.id}')">الميزات</button>
+            <button class="btn btn-secondary" onclick="openModal('${app.id}')">التفاصيل</button>
           </div>
         </div>
       `).join('');
     }
 
     function openModal(id) {
-      const app = APPS_DATA.find(a => a.id === id);
+      const app = appsList.find(a => a.id === id);
       if (!app) return;
 
       const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
@@ -623,13 +741,13 @@
       modalSheet.innerHTML = `
         <div class="modal-header">
           <div class="card-top">
-            <div class="app-icon" style="background:${app.iconBg};width:56px;height:56px">${app.iconSvg}</div>
+            ${getIconHtml(app, 56)}
             <div>
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
                 <h2 style="font-size:22px;font-weight:800;">${app.name}</h2>
                 <span class="badge ${app.type}">${app.badgeText}</span>
               </div>
-              <div class="app-meta">${app.version} • ${app.size} • ${app.android}</div>
+              <div class="app-meta">${app.version} • ${app.size} • Android 8.0+</div>
             </div>
           </div>
           <button class="close-btn" onclick="closeModal()" aria-label="إغلاق">
@@ -637,25 +755,34 @@
           </button>
         </div>
 
-        <p class="app-short">${app.shortDesc}</p>
+        <p style="font-size:14.5px;color:#d1d5db;line-height:1.7;">${app.shortDesc}</p>
 
-        <div class="section-title">أبرز الميزات</div>
-        <ul class="features-list">
-          ${app.features.map(f => `<li>${checkSvg}<span>${f}</span></li>`).join('')}
-        </ul>
+        ${app.features.length ? `
+          <div class="section-title">أبرز الميزات</div>
+          <ul class="features-list">
+            ${app.features.map(f => `<li>${checkSvg}<span>${f}</span></li>`).join('')}
+          </ul>
+        ` : ''}
 
-        ${app.warningNote ? `<div class="notice-box notice-warning">${app.warningNote}</div>` : ''}
-        ${app.subscriptionNote ? `<div class="notice-box notice-sub">${app.subscriptionNote}</div>` : ''}
+        <div class="notice-box notice-warning">
+          ملاحظة مهمة عند التثبيت: بما أن التطبيق غير مرفوع على متجر Google Play، رح يعطيك نظام الأندرويد تنبيه تلقائي إنه "قد يكون الملف ضاراً". اضغط على (التنزيل على أي حال) ثم (التثبيت على أي حال) والتطبيق آمن تماماً.
+        </div>
+
+        ${app.type === 'paid' ? `
+          <div class="notice-box notice-sub">
+            هذا التطبيق غير مجاني ويتطلب اشتراكاً لتفعيل الحساب. للاستفسار وطلب الاشتراك تواصل معنا مباشرة عبر الرقم: ${CONTACT_PHONE}
+          </div>
+        ` : ''}
 
         <div class="modal-footer">
           <a href="${app.downloadUrl}" class="btn ${app.type === 'paid' ? 'btn-gold' : 'btn-primary'}" style="padding:14px;" download>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             تحميل ${app.name} (${app.size})
           </a>
-          ${app.contactPhone ? `
+          ${app.type === 'paid' ? `
             <div class="contact-row">
-              <a href="${app.whatsappUrl}" target="_blank" class="btn btn-whatsapp">تواصل واتساب للاشتراك</a>
-              <button class="btn btn-secondary" onclick="copyPhone('${app.contactPhone}')">نسخ الرقم</button>
+              <a href="${WHATSAPP_URL}" target="_blank" class="btn btn-whatsapp">تواصل واتساب للاشتراك</a>
+              <button class="btn btn-secondary" onclick="copyPhone('${CONTACT_PHONE}')">نسخ الرقم</button>
             </div>
           ` : ''}
         </div>
@@ -694,6 +821,8 @@
     });
 
     searchInput.addEventListener('input', renderApps);
+    refreshBtn.addEventListener('click', () => loadApps(true));
+
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
@@ -703,7 +832,7 @@
       });
     });
 
-    renderApps();
+    loadApps();
   </script>
 </body>
 </html>
