@@ -1,6 +1,9 @@
 {
-  "name": "متجر التطبيقات | itsalboushi Apps",
-  "short_name": "متجر التطبيقات",
+  "name": "متجر التطبيقات | itsalboushi",
+  "short_name": "itsalboushi",
+  "description": "المتجر الرسمي لتطبيقات itsalboushi للأندرويد والشاشات الذكية.",
+  "lang": "ar",
+  "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#070b14",

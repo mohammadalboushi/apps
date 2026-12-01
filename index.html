@@ -3,23 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>متجر التطبيقات | AlBoushi Apps</title>
-  <meta name="description" content="حمّل أحدث إصدارات تطبيقاتنا الرسمية للأندرويد مباشرة وبسرعة عالية من مكان واحد." />
+  <title>متجر التطبيقات | itsalboushi</title>
+  <meta name="description" content="المتجر الرسمي لتطبيقات itsalboushi للأندرويد والشاشات الذكية. حمّل أحدث إصدارات MAVIX و MySend و Voice Studio مباشرة وبأمان." />
+  <meta name="keywords" content="itsalboushi, متجر تطبيقات, تحميل APK, MAVIX, MySend, Voice Studio, تطبيقات أندرويد, Android TV" />
+  <meta name="author" content="itsalboushi" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mohammadalboushi.github.io/apps/" />
+
+  <!-- أيقونات المتصفح والمفضلة والشاشة الرئيسية -->
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon.png" />
+  <link rel="shortcut icon" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="application-name" content="itsalboushi" />
+  <meta name="apple-mobile-web-app-title" content="itsalboushi" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- بطاقة معاينة فيسبوك وواتساب وتيليغرام -->
-  <meta property="og:title" content="متجر التطبيقات | AlBoushi Apps" />
-  <meta property="og:description" content="حمّل أحدث إصدارات تطبيقاتنا الرسمية للأندرويد مباشرة وبسرعة عالية من مكان واحد." />
+  <meta property="og:site_name" content="itsalboushi" />
+  <meta property="og:title" content="متجر التطبيقات | itsalboushi" />
+  <meta property="og:description" content="حمّل أحدث إصدارات تطبيقات itsalboushi الرسمية للأندرويد والشاشات الذكية مباشرة وبسرعة عالية." />
   <meta property="og:image" content="https://mohammadalboushi.github.io/apps/icon.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
   <meta property="og:url" content="https://mohammadalboushi.github.io/apps/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+
+  <!-- بطاقة معاينة تويتر / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="متجر التطبيقات | AlBoushi Apps" />
-  <meta name="twitter:description" content="حمّل أحدث إصدارات تطبيقاتنا الرسمية للأندرويد مباشرة وبسرعة عالية." />
+  <meta name="twitter:title" content="متجر التطبيقات | itsalboushi" />
+  <meta name="twitter:description" content="حمّل أحدث إصدارات تطبيقات itsalboushi الرسمية للأندرويد مباشرة وبسرعة عالية." />
   <meta name="twitter:image" content="https://mohammadalboushi.github.io/apps/icon.png" />
 
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#070b14">
-  <link rel="apple-touch-icon" href="./icon.png">
+  <!-- بيانات منظمة لمحرك بحث جوجل (SEO Schema) -->
+  <script type="application/ld+json" id="seoSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "itsalboushi",
+    "alternateName": "متجر تطبيقات itsalboushi",
+    "url": "https://mohammadalboushi.github.io/apps/",
+    "description": "المتجر الرسمي لتحميل تطبيقات itsalboushi للأندرويد والشاشات الذكية مباشرة."
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -38,6 +68,7 @@
       --green: #10b981;
       --green-glow: rgba(16, 185, 129, 0.22);
       --purple: #a855f7;
+      --danger: #ef4444;
       --radius: 20px;
     }
 
@@ -67,7 +98,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .brand-badge {
@@ -98,10 +129,43 @@
       margin: 0 auto;
     }
 
+    .store-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .store-stats span strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .stats-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
     #installPwaBtn {
       display: none;
-      margin: 16px auto 0;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 14px;
       border: 1px solid rgba(56, 189, 248, 0.4);
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
@@ -114,6 +178,28 @@
       gap: 8px;
       box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
       animation: pulse 2s infinite;
+    }
+
+    .notify-btn {
+      display: inline-flex;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: rgba(168, 85, 247, 0.12);
+      color: #e9d5ff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .notify-btn.enabled {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
     }
 
     @keyframes pulse {
@@ -135,7 +221,7 @@
 
     .search-box input {
       width: 100%;
-      padding: 14px 46px 14px 16px;
+      padding: 14px 46px 14px 44px;
       border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -152,7 +238,7 @@
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
-    .search-box svg {
+    .search-box .search-icon {
       position: absolute;
       right: 16px;
       top: 50%;
@@ -161,6 +247,33 @@
       height: 20px;
       color: var(--muted);
       pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    .search-clear-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text);
     }
 
     .filters-row {
@@ -233,7 +346,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       cursor: pointer;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
@@ -376,6 +489,45 @@
       overflow: hidden;
     }
 
+    .tv-code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      font-size: 13px;
+      color: #e9d5ff;
+    }
+
+    .tv-code-val {
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .tv-copy-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: none;
+      background: var(--purple);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .tv-copy-btn:active {
+      transform: scale(0.95);
+    }
+
     .card-actions {
       display: flex;
       gap: 10px;
@@ -424,6 +576,12 @@
     .btn-whatsapp {
       background: linear-gradient(135deg, #25d366, #128c7e);
       color: #fff;
+    }
+
+    .btn-report {
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.25);
     }
 
     .btn-icon-only {
@@ -514,6 +672,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .section-title {
@@ -645,6 +804,7 @@
     .contact-row {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .toast {
@@ -664,6 +824,7 @@
       transition: all 0.25s ease;
       z-index: 2000;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -712,19 +873,35 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         <span>تطبيقات الأندرويد الرسمية</span>
       </div>
-      <h1>متجر التطبيقات</h1>
-      <p>حمّل أحدث إصدارات تطبيقاتنا مباشرة وبسرعة عالية من مكان واحد</p>
+      <h1>متجر itsalboushi</h1>
+      <p>حمّل أحدث إصدارات تطبيقاتنا الرسمية للأندرويد والشاشات الذكية مباشرة وبسرعة عالية</p>
 
-      <button id="installPwaBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        تثبيت المتجر كتطبيق
-      </button>
+      <div class="store-stats" id="storeStats" style="display:none;">
+        <span>التطبيقات: <strong id="totalAppsCount">0</strong></span>
+        <div class="stats-sep"></div>
+        <span>إجمالي التحميلات: <strong id="totalDownloadsCount">0</strong></span>
+      </div>
+
+      <div class="header-actions">
+        <button id="installPwaBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          تثبيت المتجر كتطبيق
+        </button>
+
+        <button id="notifyBtn" class="notify-btn" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="notifyBtnText">تفعيل إشعارات التحديثات</span>
+        </button>
+      </div>
     </header>
 
     <div class="controls">
       <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <input type="text" id="searchInput" placeholder="ابحث عن تطبيق..." />
+        <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="مسح البحث">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="filters-row">
         <div class="filters">
@@ -749,7 +926,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         للدعم الفني والاستفسار (واتساب)
       </a>
-      <div>جميع الحقوق محفوظة &copy; <span id="year"></span> AlBoushi Apps</div>
+      <div>جميع الحقوق محفوظة &copy; <span id="year"></span> itsalboushi</div>
     </footer>
   </div>
 
@@ -769,16 +946,23 @@
   <script>
     const GITHUB_REPO = 'mohammadalboushi/apps';
     const CONTACT_PHONE = '00963938624226';
-    const WHATSAPP_URL = 'https://wa.me/963938624226';
-    const CACHE_KEY = 'alboushi_apps_cache_v4';
+    const WHATSAPP_BASE = 'https://wa.me/963938624226';
+    const CACHE_KEY = 'itsalboushi_apps_cache_v6';
+    const SNAPSHOT_KEY = 'itsalboushi_apps_snapshot_v1';
     const CACHE_TTL = 5 * 60 * 1000;
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const grid = document.getElementById('appsGrid');
     const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
     const filterBtns = document.querySelectorAll('.filter-btn');
     const refreshBtn = document.getElementById('refreshBtn');
+    const storeStatsEl = document.getElementById('storeStats');
+    const totalAppsCountEl = document.getElementById('totalAppsCount');
+    const totalDownloadsCountEl = document.getElementById('totalDownloadsCount');
+    const notifyBtn = document.getElementById('notifyBtn');
+    const notifyBtnText = document.getElementById('notifyBtnText');
     const modalOverlay = document.getElementById('modalOverlay');
     const modalSheet = document.getElementById('modalSheet');
     const lightboxOverlay = document.getElementById('lightboxOverlay');
@@ -789,6 +973,7 @@
     let currentFilter = 'all';
     let modalOpen = false;
     let lightboxOpen = false;
+    let searchActive = false;
 
     const GRADIENTS = [
       'linear-gradient(135deg, #0ea5e9, #2563eb)',
@@ -801,7 +986,30 @@
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
-      setTimeout(() => toastEl.classList.remove('show'), 2400);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
     }
 
     function formatSize(bytes) {
@@ -816,6 +1024,11 @@
       return `${count} تحميل`;
     }
 
+    function formatTotalDownloads(count) {
+      if (count >= 1000) return `+${(count / 1000).toFixed(1)}k`;
+      return String(count);
+    }
+
     function formatTimeAgo(dateStr) {
       if (!dateStr) return '';
       const diffDays = Math.floor((Date.now() - new Date(dateStr).getTime()) / (1000 * 60 * 60 * 24));
@@ -824,6 +1037,132 @@
       if (diffDays === 2) return 'منذ يومين';
       if (diffDays <= 10) return `منذ ${diffDays} أيام`;
       return `منذ ${diffDays} يوماً`;
+    }
+
+    // --- نظام الإشعارات المحلية للتحديثات والتطبيقات الجديدة ---
+    function initNotifyButton() {
+      if (!('Notification' in window)) return;
+      notifyBtn.style.display = 'inline-flex';
+      if (Notification.permission === 'granted') {
+        notifyBtn.classList.add('enabled');
+        notifyBtnText.textContent = 'إشعارات التحديثات مفعّلة';
+      } else if (Notification.permission === 'denied') {
+        notifyBtnText.textContent = 'الإشعارات محظورة من المتصفح';
+      }
+    }
+
+    async function sendLocalNotification(title, body, icon) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const options = {
+        body,
+        icon: icon || './icon.png',
+        badge: './icon.png',
+        dir: 'rtl',
+        lang: 'ar',
+        vibrate: [150, 80, 150]
+      };
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, options);
+            return;
+          }
+        }
+        new Notification(title, options);
+      } catch (e) {}
+    }
+
+    function checkAppUpdatesForNotifications(newList) {
+      if (!newList || !newList.length) return;
+      let oldSnap = null;
+      try {
+        oldSnap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY));
+      } catch (e) {}
+
+      const newSnap = {};
+      newList.forEach(app => {
+        newSnap[app.name] = app.version;
+      });
+
+      if (oldSnap && typeof oldSnap === 'object') {
+        newList.forEach(app => {
+          if (!oldSnap[app.name]) {
+            sendLocalNotification(
+              `تطبيق جديد في متجر itsalboushi`,
+              `تمت إضافة تطبيق ${app.name} (${app.version}) للتحميل الآن!`,
+              app.iconUrl
+            );
+          } else if (oldSnap[app.name] !== app.version) {
+            sendLocalNotification(
+              `تحديث جديد لتطبيق ${app.name}`,
+              `الإصدار الجديد ${app.version} متوفر الآن للتحميل في متجر itsalboushi.`,
+              app.iconUrl
+            );
+          }
+        });
+      }
+
+      localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(newSnap));
+    }
+
+    notifyBtn.addEventListener('click', async () => {
+      if (!('Notification' in window)) return;
+      if (Notification.permission === 'granted') {
+        showToast('إشعارات التحديثات مفعّلة بالفعل!');
+        return;
+      }
+      const permission = await Notification.requestPermission();
+      if (permission === 'granted') {
+        notifyBtn.classList.add('enabled');
+        notifyBtnText.textContent = 'إشعارات التحديثات مفعّلة';
+        showToast('تم تفعيل إشعارات التحديثات بنجاح!');
+        sendLocalNotification('متجر itsalboushi', 'سيصلك إشعار فور إضافة أو تحديث أي تطبيق.');
+      } else {
+        showToast('تم رفض إذن الإشعارات');
+      }
+    });
+
+    // --- تحديث بيانات جوجل المنظمة SEO Schema ---
+    function updateSeoSchema() {
+      const schemaEl = document.getElementById('seoSchema');
+      if (!schemaEl || !appsList.length) return;
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "تطبيقات متجر itsalboushi",
+        "url": "https://mohammadalboushi.github.io/apps/",
+        "itemListElement": appsList.map((app, index) => ({
+          "@type": "ListItem",
+          "position": index + 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": app.name,
+            "operatingSystem": "Android",
+            "applicationCategory": "UtilitiesApplication",
+            "softwareVersion": app.version,
+            "description": app.shortDesc,
+            "image": app.iconUrl || "https://mohammadalboushi.github.io/apps/icon.png",
+            "offers": {
+              "@type": "Offer",
+              "price": app.type === 'free' ? "0" : "1",
+              "priceCurrency": "USD"
+            }
+          }
+        }))
+      };
+      schemaEl.textContent = JSON.stringify(schema);
+    }
+
+    function updateStoreStats() {
+      if (!appsList.length) {
+        storeStatsEl.style.display = 'none';
+        return;
+      }
+      const totalDl = appsList.reduce((sum, app) => sum + (app.downloads || 0), 0);
+      totalAppsCountEl.textContent = appsList.length;
+      totalDownloadsCountEl.textContent = formatTotalDownloads(totalDl);
+      storeStatsEl.style.display = 'inline-flex';
     }
 
     function parseReleases(releases) {
@@ -845,16 +1184,30 @@
         const orderMatch = body.match(/ترتيب\s*:\s*(\d+)/i);
         const order = orderMatch ? parseInt(orderMatch[1], 10) : 999;
 
+        const prevDownloadsMatch = body.match(/تحميلات\s*سابقة\s*:\s*(\d+)/i);
+        const prevDownloads = prevDownloadsMatch ? parseInt(prevDownloadsMatch[1], 10) : 0;
+
+        const tvCodeMatch = body.match(/(?:Downloader|كود\s*التحميل)[^\n\d]*(\d{4,10})/i);
+        const tvCode = tvCodeMatch ? tvCodeMatch[1] : null;
+
+        const rawTag = rel.tag_name || 'v1.0';
+        const verMatch = rawTag.match(/v?\d+(?:\.\d+)+/i);
+        const cleanVersion = verMatch
+          ? (verMatch[0].toLowerCase().startsWith('v') ? verMatch[0] : 'v' + verMatch[0])
+          : rawTag;
+
         const lines = body.split('\n').map(l => l.trim()).filter(Boolean);
         const features = [];
         const descLines = [];
 
         lines.forEach(line => {
-          if (/^[-*•]/.test(line)) {
-            features.push(line.replace(/^[-*•]\s*/, ''));
+          if (/^[-*•ـ]/.test(line)) {
+            features.push(line.replace(/^[-*•ـ]\s*/, ''));
           } else if (
             !/^#(paid|free|featured)/i.test(line) &&
-            !/^ترتيب\s*:\s*\d+/i.test(line)
+            !/^ترتيب\s*:\s*\d+/i.test(line) &&
+            !/^تحميلات\s*سابقة\s*:\s*\d+/i.test(line) &&
+            !/^(?:📺\s*)?كود\s*التحميل/i.test(line)
           ) {
             descLines.push(line);
           }
@@ -875,10 +1228,11 @@
             type: isPaid ? 'paid' : 'free',
             badgeText: isPaid ? 'باشتراك' : 'مجاني 100%',
             size: formatSize(apk.size),
-            version: rel.tag_name || 'v1.0',
+            version: cleanVersion,
+            tvCode,
             updatedAt: formatTimeAgo(apk.updated_at || rel.published_at),
             downloadUrl: apk.browser_download_url,
-            downloads: apk.download_count || 0,
+            downloads: (apk.download_count || 0) + prevDownloads,
             iconUrl: iconAsset ? iconAsset.browser_download_url : null,
             iconBg: GRADIENTS[(idx + apkIdx) % GRADIENTS.length],
             shortDesc,
@@ -899,17 +1253,21 @@
     }
 
     async function loadApps(forceRefresh = false) {
-      if (!forceRefresh) {
-        try {
-          const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
-          if (cached && (Date.now() - cached.time < CACHE_TTL)) {
-            appsList = cached.data;
+      let cachedData = null;
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+        if (cached && Array.isArray(cached.data)) {
+          cachedData = cached.data;
+          if (!forceRefresh && (Date.now() - cached.time < CACHE_TTL)) {
+            appsList = cachedData;
+            updateStoreStats();
+            updateSeoSchema();
             renderApps();
             checkDeepLink();
             return;
           }
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
 
       grid.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`;
 
@@ -919,11 +1277,22 @@
         const releases = await res.json();
         appsList = parseReleases(releases);
         localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), data: appsList }));
+        checkAppUpdatesForNotifications(appsList);
+        updateStoreStats();
+        updateSeoSchema();
         renderApps();
         if (!forceRefresh) checkDeepLink();
         if (forceRefresh) showToast('تم تحديث قائمة التطبيقات');
       } catch (err) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px;">تعذر تحميل التطبيقات حالياً، تأكد من الاتصال بالإنترنت وحاول مرة تانية.</p>`;
+        if (cachedData && cachedData.length) {
+          appsList = cachedData;
+          updateStoreStats();
+          updateSeoSchema();
+          renderApps();
+          showToast('تم عرض آخر نسخة محفوظة');
+        } else {
+          grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px;">تعذر تحميل التطبيقات حالياً، تأكد من الاتصال بالإنترنت وحاول مرة تانية.</p>`;
+        }
       }
     }
 
@@ -942,7 +1311,8 @@
         const matchFilter = currentFilter === 'all' || app.type === currentFilter;
         const matchSearch =
           app.name.toLowerCase().includes(q) ||
-          app.shortDesc.toLowerCase().includes(q);
+          app.shortDesc.toLowerCase().includes(q) ||
+          (app.tvCode && app.tvCode.includes(q));
         return matchFilter && matchSearch;
       });
 
@@ -972,13 +1342,19 @@
             </div>
           </div>
           <p class="app-short">${app.shortDesc}</p>
+          ${app.tvCode ? `
+            <div class="tv-code-box" onclick="event.stopPropagation()">
+              <span>كود Downloader: <span class="tv-code-val">${app.tvCode}</span></span>
+              <button type="button" class="tv-copy-btn" onclick="copyTvCode('${app.tvCode}')">نسخ الكود</button>
+            </div>
+          ` : ''}
           <div class="card-actions" onclick="event.stopPropagation()">
             <a href="${app.downloadUrl}" class="btn ${app.type === 'paid' ? 'btn-gold' : 'btn-primary'}" download>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               تحميل APK
             </a>
             <button class="btn btn-secondary" onclick="openModal('${app.id}')">التفاصيل</button>
-            <button class="btn btn-secondary btn-icon-only" onclick="shareApp('${app.name.replace(/'/g, "\\'")}')" title="مشاركة">
+            <button class="btn btn-secondary btn-icon-only" onclick="shareApp('${app.id}')" title="مشاركة">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
           </div>
@@ -986,18 +1362,18 @@
       `).join('');
     }
 
-    function shareApp(name) {
-      const shareUrl = `${window.location.origin}${window.location.pathname}?app=${encodeURIComponent(name)}`;
+    function shareApp(id) {
+      const app = appsList.find(a => a.id === id);
+      if (!app) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?app=${encodeURIComponent(app.name)}`;
       if (navigator.share) {
         navigator.share({
-          title: `تحميل تطبيق ${name}`,
-          text: `حمّل تطبيق ${name} مباشرة من متجر AlBoushi Apps:`,
+          title: `تحميل تطبيق ${app.name} | itsalboushi`,
+          text: `حمّل تطبيق ${app.name} مباشرة من متجر itsalboushi:`,
           url: shareUrl
         }).catch(() => {});
       } else {
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          showToast('تم نسخ رابط التطبيق للمشاركة!');
-        });
+        copyText(shareUrl, 'تم نسخ رابط التطبيق للمشاركة!');
       }
     }
 
@@ -1024,6 +1400,8 @@
       if (!app) return;
 
       const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+      const subWhatsappUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(`مرحباً، أريد الاستفسار عن اشتراك تطبيق ${app.name}`)}`;
+      const reportWhatsappUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(`مرحباً، أواجه مشكلة في تطبيق ${app.name} (${app.version})`)}`;
 
       modalSheet.innerHTML = `
         <div class="modal-header">
@@ -1046,6 +1424,13 @@
         </div>
 
         <p style="font-size:14.5px;color:#d1d5db;line-height:1.7;">${app.shortDesc}</p>
+
+        ${app.tvCode ? `
+          <div class="tv-code-box" style="margin-top:14px;">
+            <span>كود الشاشات (Downloader): <span class="tv-code-val">${app.tvCode}</span></span>
+            <button type="button" class="tv-copy-btn" onclick="copyTvCode('${app.tvCode}')">نسخ الكود</button>
+          </div>
+        ` : ''}
 
         ${app.screenshots && app.screenshots.length ? `
           <div class="section-title">لقطات شاشة</div>
@@ -1078,10 +1463,11 @@
           </a>
           <div class="contact-row">
             ${app.type === 'paid' ? `
-              <a href="${WHATSAPP_URL}" target="_blank" class="btn btn-whatsapp">تواصل واتساب للاشتراك</a>
+              <a href="${subWhatsappUrl}" target="_blank" class="btn btn-whatsapp">تواصل واتساب للاشتراك</a>
               <button class="btn btn-secondary" onclick="copyPhone('${CONTACT_PHONE}')">نسخ الرقم</button>
             ` : ''}
-            <button class="btn btn-secondary" onclick="shareApp('${app.name.replace(/'/g, "\\'")}')" style="flex:1;">مشاركة رابط التطبيق</button>
+            <button class="btn btn-secondary" onclick="shareApp('${app.id}')">مشاركة الرابط</button>
+            <a href="${reportWhatsappUrl}" target="_blank" class="btn btn-report">إبلاغ عن مشكلة</a>
           </div>
         </div>
       `;
@@ -1105,9 +1491,23 @@
     }
 
     function copyPhone(phone) {
-      navigator.clipboard.writeText(phone).then(() => {
-        showToast('تم نسخ الرقم: ' + phone);
-      });
+      copyText(phone, 'تم نسخ الرقم: ' + phone);
+    }
+
+    function copyTvCode(code) {
+      copyText(code, 'تم نسخ كود التلفزيون: ' + code);
+    }
+
+    function clearSearch(fromPopState = false) {
+      searchInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+      renderApps();
+      if (searchActive) {
+        searchActive = false;
+        if (!fromPopState && history.state && history.state.search) {
+          history.back();
+        }
+      }
     }
 
     modalOverlay.addEventListener('click', e => {
@@ -1123,10 +1523,31 @@
         closeLightbox(true);
       } else if (modalOpen) {
         closeModal(true);
+      } else if (searchActive) {
+        clearSearch(true);
       }
     });
 
-    searchInput.addEventListener('input', renderApps);
+    searchInput.addEventListener('input', () => {
+      const hasText = searchInput.value.trim().length > 0;
+      clearSearchBtn.classList.toggle('visible', hasText);
+      if (hasText && !searchActive) {
+        history.pushState({ search: true }, '');
+        searchActive = true;
+      } else if (!hasText && searchActive) {
+        searchActive = false;
+        if (history.state && history.state.search) {
+          history.back();
+        }
+      }
+      renderApps();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      clearSearch(false);
+      searchInput.focus();
+    });
+
     refreshBtn.addEventListener('click', () => loadApps(true));
 
     filterBtns.forEach(btn => {
@@ -1168,6 +1589,7 @@
       showToast('تم تثبيت المتجر بنجاح!');
     });
 
+    initNotifyButton();
     loadApps();
   </script>
 </body>
